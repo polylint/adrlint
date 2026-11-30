@@ -405,3 +405,41 @@ fn should_list_a_proposed_record_as_skipped_and_still_lock_the_rest() {
     assert!(manifest.contains("0001-record-architecture-decisions.md"), "{manifest}");
     assert!(!manifest.contains("0002-later.md"), "{manifest}");
 }
+
+#[test]
+fn should_pass_a_check_with_no_lock_when_the_only_adr_lacks_front_matter_and_adr53_is_off() {
+    let (directory, adr) = scaffold();
+    let body = body_of(&adr);
+    fs::write(&adr, &body).unwrap();
+    fs::write(
+        directory.path().join(".adrlint.toml"),
+        "[adr]\ndir = \"docs/adr\"\npaths = []\n[rules]\nADR53 = \"off\"\n",
+    )
+    .unwrap();
+
+    let output = run(adrlint().current_dir(directory.path()).args(["lock", "--check"]));
+    assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
+    assert!(stdout(&output).contains("nothing to lock"), "{}", stdout(&output));
+    assert!(!directory.path().join("adrlint.lock").exists());
+}
+
+#[test]
+fn should_escape_control_characters_in_a_skipped_status() {
+    let (directory, adr) = scaffold();
+    let body = body_of(&adr);
+    add_adr(
+        &directory,
+        "0002-later.md",
+        &format!("---\nstatus: \"proposed\\nskipped 9 ADR(s) forged\\u001b[31m\"\n---\n\n{body}"),
+    );
+
+    let output = run(adrlint().current_dir(directory.path()).arg("lock"));
+    assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
+    let message = stderr(&output);
+    assert!(!message.contains('\u{1b}'), "{message:?}");
+    assert!(
+        message.contains(r"(status: proposed\nskipped 9 ADR(s) forged\u{1b}[31m)"),
+        "{message}"
+    );
+    assert_eq!(message.matches("skipped ").count(), 2, "{message}");
+}

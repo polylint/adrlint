@@ -1015,12 +1015,16 @@ fn lock_command(config_path: Option<&Path>, args: LockArgs, color: bool) -> Resu
             continue;
         };
         if let Some(problem) = rules::status_problem(document) {
-            unusable.push(format!("{}: {problem}", path.display()));
+            unusable.push(format!("{}: {problem}", printable(&path.display().to_string())));
             continue;
         }
         let status = lock::status(document);
         if !args.all && !config::is_locked_status(&loaded.config.lock, &status) {
-            skipped.push(format!("{} (status: {status})", path.display()));
+            skipped.push(format!(
+                "{} (status: {})",
+                printable(&path.display().to_string()),
+                printable(&status)
+            ));
             continue;
         }
         // A log reached through a symlink can resolve outside the project; its key could not be loaded.
@@ -1042,6 +1046,14 @@ fn lock_command(config_path: Option<&Path>, args: LockArgs, color: bool) -> Resu
             skipped.join("\n  ")
         );
     }
+    // A log with no manifest has not opted in yet; an always-run hook must not fail on it.
+    if locked == 0 && args.check && !manifest_path.exists() {
+        println!(
+            "no ADRs matched lock.statuses and {} does not exist; nothing to lock",
+            manifest_path.display()
+        );
+        return Ok(ExitCode::SUCCESS);
+    }
     if !unusable.is_empty() {
         bail!(
             "cannot lock the manifest: {} ADR(s) have no usable front matter:\n  {}",
@@ -1051,14 +1063,6 @@ fn lock_command(config_path: Option<&Path>, args: LockArgs, color: bool) -> Resu
     }
 
     if locked == 0 && existing.adrs.is_empty() {
-        // A log with no manifest has not opted in yet; an always-run hook must not fail on it.
-        if args.check && !manifest_path.exists() {
-            println!(
-                "no ADRs matched lock.statuses and {} does not exist; nothing to lock",
-                manifest_path.display()
-            );
-            return Ok(ExitCode::SUCCESS);
-        }
         bail!("no ADRs matched lock.statuses; pass --all to lock every ADR");
     }
 
@@ -1074,6 +1078,19 @@ fn lock_command(config_path: Option<&Path>, args: LockArgs, color: bool) -> Resu
     lock::save(&manifest_path, &candidate)?;
     println!("locked {locked} ADR(s) in {}", manifest_path.display());
     Ok(ExitCode::SUCCESS)
+}
+
+/// Escapes control characters so repository-controlled text stays on one diagnostic line.
+fn printable(text: &str) -> String {
+    text.chars()
+        .flat_map(|character| {
+            if character.is_control() {
+                character.escape_default().collect::<Vec<_>>()
+            } else {
+                vec![character]
+            }
+        })
+        .collect()
 }
 
 fn report_lock_changes(existing: &LockFile, candidate: &LockFile) {
