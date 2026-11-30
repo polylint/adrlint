@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Builds on upstream `rumdl` 0.3.10 with default features off, replacing the `polylint-rumdl` fork.
+
 ## 0.5.2 - 2026-11-16
 
 ### Changed
