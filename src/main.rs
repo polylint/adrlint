@@ -1005,6 +1005,8 @@ fn lock_command(config_path: Option<&Path>, args: LockArgs, color: bool) -> Resu
     candidate.version = lock::LOCK_VERSION;
     candidate.canonical = lock::CANONICAL_VERSION;
     let mut locked = 0;
+    let mut unusable = Vec::new();
+    let mut skipped = Vec::new();
     for (path, document) in &documents {
         let Some(name) = path.file_name().and_then(|name| name.to_str()) else {
             continue;
@@ -1012,8 +1014,13 @@ fn lock_command(config_path: Option<&Path>, args: LockArgs, color: bool) -> Resu
         let Some(number) = discovery::parse_number(name) else {
             continue;
         };
+        if let Some(problem) = rules::status_problem(document) {
+            unusable.push(format!("{}: {problem}", path.display()));
+            continue;
+        }
         let status = lock::status(document);
         if !args.all && !config::is_locked_status(&loaded.config.lock, &status) {
+            skipped.push(format!("{} (status: {status})", path.display()));
             continue;
         }
         // A log reached through a symlink can resolve outside the project; its key could not be loaded.
@@ -1026,6 +1033,21 @@ fn lock_command(config_path: Option<&Path>, args: LockArgs, color: bool) -> Resu
         }
         candidate.insert(lock::key(&loaded.root, path), lock::entry(document, number));
         locked += 1;
+    }
+
+    if !skipped.is_empty() {
+        eprintln!(
+            "skipped {} ADR(s) whose status is not in lock.statuses:\n  {}",
+            skipped.len(),
+            skipped.join("\n  ")
+        );
+    }
+    if !unusable.is_empty() {
+        bail!(
+            "cannot lock the manifest: {} ADR(s) have no usable front matter:\n  {}",
+            unusable.len(),
+            unusable.join("\n  ")
+        );
     }
 
     if locked == 0 && existing.adrs.is_empty() {

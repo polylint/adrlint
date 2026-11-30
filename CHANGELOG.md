@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- `ADR53`: a numbered ADR must open with a YAML front matter block on line 1 that sets `status`. A
+  missing, unclosed or misplaced block, or one without a status, is an error reported at line 1.
+
+### Changed
+
+- `adrlint lock` refuses to write the manifest while a numbered file has missing or invalid front
+  matter, naming each one even when `ADR53` is switched off, and lists the records it skipped because
+  their status is not in `lock.statuses`.
+
 ## 0.5.2 - 2026-11-16
 
 ### Changed

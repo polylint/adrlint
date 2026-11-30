@@ -41,8 +41,8 @@ adrlint is at **0.5.2**. The rule IDs and configuration keys are stable; nothing
 placeholder name. The implemented surface is:
 
 - `adrlint lint` — `MADR01`–`MADR08` structural rules, `MADR11`/`MADR12`/`MADR21`/`MADR31` link,
-  metadata and style rules, `MADR41`–`MADR44` directory rules, `ADR50`–`ADR52` immutability and
-  readability checks, and rumdl's `MD###` Markdown rules
+  metadata and style rules, `MADR41`–`MADR44` directory rules, `ADR50`–`ADR53` immutability,
+  readability and front matter checks, and rumdl's `MD###` Markdown rules
 - `adrlint format` — rumdl's fixes, with `--check` for CI; `adrlint lint --fix` adds the safe MADR
   structural fixes and lints again
 - `adrlint init` — writes `.adrlint.toml` and a starter ADR
@@ -503,7 +503,7 @@ trail. The ADR itself is not modified.
 
 ## Rules
 
-Every MADR rule is implemented, along with `ADR50`–`ADR52` and the rumdl `MD###` rules. `MADR11` is
+Every MADR rule is implemented, along with `ADR50`–`ADR53` and the rumdl `MD###` rules. `MADR11` is
 opt-in.
 
 Rule IDs are public API. Suppressing or re-severitying one in `.adrlint.toml` must keep working
@@ -588,13 +588,18 @@ An index, `README.md` or `index.md` in any letter case (`README.MD` too), is not
 is neither linted as an ADR nor reported as a foreign file, so a log can carry its own table of
 contents. An image the index links to is an allowed asset, like one an ADR links to.
 
-### adrlint (`ADR50`–`ADR52`)
+### adrlint (`ADR50`–`ADR53`)
 
-| ID      | Check                                                   |
-| ------- | ------------------------------------------------------- |
-| `ADR50` | A locked ADR's content hash differs from `adrlint.lock` |
-| `ADR51` | A locked ADR is missing from disk                       |
-| `ADR52` | An ADR cannot be read, or is not valid UTF-8            |
+| ID      | Check                                                                                  |
+| ------- | -------------------------------------------------------------------------------------- |
+| `ADR50` | A locked ADR's content hash differs from `adrlint.lock`                                |
+| `ADR51` | A locked ADR is missing from disk                                                      |
+| `ADR52` | An ADR cannot be read, or is not valid UTF-8                                           |
+| `ADR53` | A numbered ADR has no YAML front matter block on line 1, or the block sets no `status` |
+
+`adrlint lock` reads each status from that block, so it refuses to write the manifest while a numbered
+file has missing or invalid front matter and names every such file. A file whose status is not in
+`lock.statuses`, such as `proposed`, is listed as skipped and the command still succeeds.
 
 ### Markdown (`MD###`)
 
