@@ -1046,8 +1046,9 @@ fn lock_command(config_path: Option<&Path>, args: LockArgs, color: bool) -> Resu
             skipped.join("\n  ")
         );
     }
-    // A log with no manifest has not opted in yet; an always-run hook must not fail on it.
-    if locked == 0 && args.check && !manifest_path.exists() {
+    // A log with no manifest has not opted in yet; an always-run hook must not fail on it. An
+    // explicit `--all` asks for every ADR, so unusable records still fail it.
+    if locked == 0 && args.check && !args.all && !manifest_path.exists() {
         println!(
             "no ADRs matched lock.statuses and {} does not exist; nothing to lock",
             manifest_path.display()

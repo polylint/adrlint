@@ -14,7 +14,7 @@ All notable changes to this project are documented in this file.
 - `adrlint lock` refuses to write the manifest while a numbered file has missing or invalid front
   matter, naming each one even when `ADR53` is switched off, and lists the records it skipped because
   their status is not in `lock.statuses`, with control characters escaped. `lock --check` still
-  passes when no manifest exists and nothing is lockable.
+  passes when no manifest exists and nothing is lockable, unless `--all` is given.
 
 ## 0.5.2 - 2026-11-16
 

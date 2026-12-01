@@ -387,6 +387,29 @@ fn should_refuse_to_lock_with_adr53_switched_off_and_still_name_each_file() {
 }
 
 #[test]
+fn should_fail_an_explicit_all_check_with_no_manifest_when_a_record_has_no_front_matter() {
+    let (directory, adr) = scaffold();
+    let body = body_of(&adr);
+    fs::remove_file(&adr).unwrap();
+    add_adr(&directory, "0001-none.md", &body);
+    fs::write(
+        directory.path().join(".adrlint.toml"),
+        "[adr]\ndir = \"docs/adr\"\npaths = []\n[rules]\nADR53 = \"off\"\n",
+    )
+    .unwrap();
+
+    let output = run(adrlint()
+        .current_dir(directory.path())
+        .args(["lock", "--all", "--check"]));
+    assert_eq!(output.status.code(), Some(2), "{}", stdout(&output));
+    assert!(
+        stderr(&output).contains("0001-none.md: missing YAML front matter"),
+        "{}",
+        stderr(&output)
+    );
+}
+
+#[test]
 fn should_list_a_proposed_record_as_skipped_and_still_lock_the_rest() {
     let (directory, adr) = scaffold();
     let body = body_of(&adr);

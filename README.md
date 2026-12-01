@@ -599,7 +599,9 @@ contents. An image the index links to is an allowed asset, like one an ADR links
 
 `adrlint lock` reads each status from that block, so it refuses to write the manifest while a numbered
 file has missing or invalid front matter and names every such file. A file whose status is not in
-`lock.statuses`, such as `proposed`, is listed as skipped and the command still succeeds.
+`lock.statuses`, such as `proposed`, is listed as skipped and the rest are still locked. If every
+numbered file is skipped, `lock` exits 2 with `no ADRs matched lock.statuses`; `lock --check` with no
+manifest exits 0, except with `--all`.
 
 ### Markdown (`MD###`)
 
