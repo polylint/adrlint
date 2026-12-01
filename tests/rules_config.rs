@@ -15,9 +15,13 @@ fn setup(config: &str) -> (TempDir, PathBuf) {
     let directory = TempDir::new().unwrap();
     let adr = directory.path().join("docs/adr");
     std::fs::create_dir_all(&adr).unwrap();
-    std::fs::copy(
+    let fixture = std::fs::read_to_string(
         Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/adr/invalid/MADR05/0001-second-title.md"),
+    )
+    .unwrap();
+    std::fs::write(
         adr.join("0001-second-title.md"),
+        format!("---\nstatus: accepted\n---\n\n{fixture}"),
     )
     .unwrap();
     std::fs::write(directory.path().join(".adrlint.toml"), config).unwrap();

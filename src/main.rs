@@ -1005,6 +1005,8 @@ fn lock_command(config_path: Option<&Path>, args: LockArgs, color: bool) -> Resu
     candidate.version = lock::LOCK_VERSION;
     candidate.canonical = lock::CANONICAL_VERSION;
     let mut locked = 0;
+    let mut unusable = Vec::new();
+    let mut skipped = Vec::new();
     for (path, document) in &documents {
         let Some(name) = path.file_name().and_then(|name| name.to_str()) else {
             continue;
@@ -1012,8 +1014,17 @@ fn lock_command(config_path: Option<&Path>, args: LockArgs, color: bool) -> Resu
         let Some(number) = discovery::parse_number(name) else {
             continue;
         };
+        if let Some(problem) = rules::status_problem(document) {
+            unusable.push(format!("{}: {problem}", printable(&path.display().to_string())));
+            continue;
+        }
         let status = lock::status(document);
         if !args.all && !config::is_locked_status(&loaded.config.lock, &status) {
+            skipped.push(format!(
+                "{} (status: {})",
+                printable(&path.display().to_string()),
+                printable(&status)
+            ));
             continue;
         }
         // A log reached through a symlink can resolve outside the project; its key could not be loaded.
@@ -1028,15 +1039,31 @@ fn lock_command(config_path: Option<&Path>, args: LockArgs, color: bool) -> Resu
         locked += 1;
     }
 
+    if !skipped.is_empty() {
+        eprintln!(
+            "skipped {} ADR(s) whose status is not in lock.statuses:\n  {}",
+            skipped.len(),
+            skipped.join("\n  ")
+        );
+    }
+    // A log with no manifest has not opted in yet; an always-run hook must not fail on it. An
+    // explicit `--all` asks for every ADR, so unusable records still fail it.
+    if locked == 0 && args.check && !args.all && !manifest_path.exists() {
+        println!(
+            "no ADRs matched lock.statuses and {} does not exist; nothing to lock",
+            manifest_path.display()
+        );
+        return Ok(ExitCode::SUCCESS);
+    }
+    if !unusable.is_empty() {
+        bail!(
+            "cannot lock the manifest: {} ADR(s) have no usable front matter:\n  {}",
+            unusable.len(),
+            unusable.join("\n  ")
+        );
+    }
+
     if locked == 0 && existing.adrs.is_empty() {
-        // A log with no manifest has not opted in yet; an always-run hook must not fail on it.
-        if args.check && !manifest_path.exists() {
-            println!(
-                "no ADRs matched lock.statuses and {} does not exist; nothing to lock",
-                manifest_path.display()
-            );
-            return Ok(ExitCode::SUCCESS);
-        }
         bail!("no ADRs matched lock.statuses; pass --all to lock every ADR");
     }
 
@@ -1052,6 +1079,19 @@ fn lock_command(config_path: Option<&Path>, args: LockArgs, color: bool) -> Resu
     lock::save(&manifest_path, &candidate)?;
     println!("locked {locked} ADR(s) in {}", manifest_path.display());
     Ok(ExitCode::SUCCESS)
+}
+
+/// Escapes control characters so repository-controlled text stays on one diagnostic line.
+fn printable(text: &str) -> String {
+    text.chars()
+        .flat_map(|character| {
+            if character.is_control() {
+                character.escape_default().collect::<Vec<_>>()
+            } else {
+                vec![character]
+            }
+        })
+        .collect()
 }
 
 fn report_lock_changes(existing: &LockFile, candidate: &LockFile) {

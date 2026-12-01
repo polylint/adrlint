@@ -331,3 +331,138 @@ fn should_honour_no_color_when_lock_reports_errors() {
     assert!(plain.contains("[MADR41a]"), "{plain}");
     assert!(!plain.contains('\u{1b}'), "--no-color must disable colour: {plain:?}");
 }
+
+fn add_adr(directory: &TempDir, name: &str, source: &str) -> PathBuf {
+    let path = directory.path().join("docs/adr").join(name);
+    fs::write(&path, source).unwrap();
+    path
+}
+
+fn body_of(adr: &Path) -> String {
+    let source = fs::read_to_string(adr).unwrap();
+    source[source.find("# Record").unwrap()..].to_owned()
+}
+
+#[test]
+fn should_refuse_to_lock_when_front_matter_is_missing_and_name_each_file() {
+    let (directory, adr) = scaffold();
+    let body = body_of(&adr);
+    add_adr(
+        &directory,
+        "0002-broken.md",
+        &format!("***\n\nstatus: accepted\ndate: 2026-11-30\n\n{body}"),
+    );
+    add_adr(&directory, "0003-none.md", &body);
+
+    let output = run(adrlint().current_dir(directory.path()).arg("lock"));
+    assert_eq!(output.status.code(), Some(2), "{}", stdout(&output));
+    assert!(!directory.path().join("adrlint.lock").exists());
+    let reported = format!("{}{}", stdout(&output), stderr(&output));
+    for name in ["0002-broken.md", "0003-none.md"] {
+        assert!(reported.contains(name), "{name} must be named: {reported}");
+    }
+}
+
+#[test]
+fn should_refuse_to_lock_with_adr53_switched_off_and_still_name_each_file() {
+    let (directory, adr) = scaffold();
+    let body = body_of(&adr);
+    add_adr(&directory, "0002-none.md", &body);
+    add_adr(&directory, "0003-empty.md", &format!("---\n---\n\n{body}"));
+    fs::write(
+        directory.path().join(".adrlint.toml"),
+        "[adr]\ndir = \"docs/adr\"\npaths = []\n[rules]\nADR53 = \"off\"\n",
+    )
+    .unwrap();
+
+    let output = run(adrlint().current_dir(directory.path()).arg("lock"));
+    assert_eq!(output.status.code(), Some(2), "{}", stdout(&output));
+    assert!(!directory.path().join("adrlint.lock").exists());
+    let message = stderr(&output);
+    assert!(message.contains("0002-none.md: missing YAML front matter"), "{message}");
+    assert!(
+        message.contains("0003-empty.md: YAML front matter has no `status`"),
+        "{message}"
+    );
+}
+
+#[test]
+fn should_fail_an_explicit_all_check_with_no_manifest_when_a_record_has_no_front_matter() {
+    let (directory, adr) = scaffold();
+    let body = body_of(&adr);
+    fs::remove_file(&adr).unwrap();
+    add_adr(&directory, "0001-none.md", &body);
+    fs::write(
+        directory.path().join(".adrlint.toml"),
+        "[adr]\ndir = \"docs/adr\"\npaths = []\n[rules]\nADR53 = \"off\"\n",
+    )
+    .unwrap();
+
+    let output = run(adrlint()
+        .current_dir(directory.path())
+        .args(["lock", "--all", "--check"]));
+    assert_eq!(output.status.code(), Some(2), "{}", stdout(&output));
+    assert!(
+        stderr(&output).contains("0001-none.md: missing YAML front matter"),
+        "{}",
+        stderr(&output)
+    );
+}
+
+#[test]
+fn should_list_a_proposed_record_as_skipped_and_still_lock_the_rest() {
+    let (directory, adr) = scaffold();
+    let body = body_of(&adr);
+    add_adr(
+        &directory,
+        "0002-later.md",
+        &format!("---\nstatus: proposed\n---\n\n{body}"),
+    );
+
+    let output = run(adrlint().current_dir(directory.path()).arg("lock"));
+    assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
+    let message = stderr(&output);
+    assert!(message.contains("skipped 1 ADR(s)"), "{message}");
+    assert!(message.contains("0002-later.md (status: proposed)"), "{message}");
+    let manifest = fs::read_to_string(directory.path().join("adrlint.lock")).unwrap();
+    assert!(manifest.contains("0001-record-architecture-decisions.md"), "{manifest}");
+    assert!(!manifest.contains("0002-later.md"), "{manifest}");
+}
+
+#[test]
+fn should_pass_a_check_with_no_lock_when_the_only_adr_lacks_front_matter_and_adr53_is_off() {
+    let (directory, adr) = scaffold();
+    let body = body_of(&adr);
+    fs::write(&adr, &body).unwrap();
+    fs::write(
+        directory.path().join(".adrlint.toml"),
+        "[adr]\ndir = \"docs/adr\"\npaths = []\n[rules]\nADR53 = \"off\"\n",
+    )
+    .unwrap();
+
+    let output = run(adrlint().current_dir(directory.path()).args(["lock", "--check"]));
+    assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
+    assert!(stdout(&output).contains("nothing to lock"), "{}", stdout(&output));
+    assert!(!directory.path().join("adrlint.lock").exists());
+}
+
+#[test]
+fn should_escape_control_characters_in_a_skipped_status() {
+    let (directory, adr) = scaffold();
+    let body = body_of(&adr);
+    add_adr(
+        &directory,
+        "0002-later.md",
+        &format!("---\nstatus: \"proposed\\nskipped 9 ADR(s) forged\\u001b[31m\"\n---\n\n{body}"),
+    );
+
+    let output = run(adrlint().current_dir(directory.path()).arg("lock"));
+    assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
+    let message = stderr(&output);
+    assert!(!message.contains('\u{1b}'), "{message:?}");
+    assert!(
+        message.contains(r"(status: proposed\nskipped 9 ADR(s) forged\u{1b}[31m)"),
+        "{message}"
+    );
+    assert_eq!(message.matches("skipped ").count(), 2, "{message}");
+}

@@ -9,6 +9,9 @@ use adrlint::config::MarkdownConfig;
 use adrlint::diagnostics::Severity;
 
 const VALID: &str = "\
+---
+status: accepted
+---
 # Use Rust
 
 ## Context and Problem Statement
