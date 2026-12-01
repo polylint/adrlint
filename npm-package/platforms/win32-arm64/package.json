@@ -1,6 +1,6 @@
 {
   "name": "@polylint/adrlint-win32-arm64",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "The Windows arm64 adrlint binary for @polylint/adrlint. Not useful on its own.",
   "homepage": "https://github.com/polylint/adrlint#readme",
   "bugs": {
