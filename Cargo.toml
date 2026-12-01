@@ -32,32 +32,32 @@ default = ["cli"]
 cli = ["dep:clap", "dep:ignore", "dep:jiff", "dep:owo-colors", "dep:serde_json"]
 
 [dependencies]
-anyhow = "1.0.104"
-blake3 = "1.8.7"
-clap = { version = "4.6.7", optional = true, features = ["derive", "color", "wrap_help"] }
+anyhow = "1.0.105"
+blake3 = "1.8.8"
+clap = { version = "4.6.10", optional = true, features = ["derive", "color", "wrap_help"] }
 dirs = "7.0.0"
 glob = "0.3.4"
 # Discovery walks the project in parallel and honours .gitignore.
 ignore = { version = "0.4", optional = true }
-jiff = { version = "1.0.0", optional = true }
-owo-colors = { version = "4.4.0", optional = true }
+jiff = { version = "1.0.3", optional = true }
+owo-colors = { version = "4.4.2", optional = true }
 # The Markdown parse is owned by `adr::parse`; no other module may parse the source.
 pulldown-cmark = { version = "0.13.6", default-features = false }
 # rumdl is linked in-process; its `native` feature pulls the LSP/tokio stack and the CLI allocators.
 # polylint-rumdl is the polylint fork on Oxc 0.158 with optional allocators (rvben/rumdl#1003, #1004);
 # switch back to rumdl once upstream releases both.
-rumdl_lib = { package = "polylint-rumdl", version = "0.3.5", default-features = false }
-saphyr = { version = "0.3.4", default-features = false }
+rumdl_lib = { package = "polylint-rumdl", version = "0.3.6", default-features = false }
+saphyr = { version = "0.4.1", default-features = false }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = { version = "1.0.154", optional = true }
-toml = "1.2.1"
+toml = "1.2.3"
 # MADR11 only: blocking, rustls with no OpenSSL and no async runtime.
 ureq = { version = "3.5.2", default-features = false, features = ["rustls"] }
 
 [dev-dependencies]
 pretty_assertions = "1.4.1"
 # Applies the GitHub problem matcher's pattern to real `lint` output.
-regex = "1.13.1"
+regex = "1.13.2"
 serde_json = "1.0.154"
 tempfile = "3.27.0"
 
