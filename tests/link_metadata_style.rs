@@ -16,9 +16,11 @@ fn fixture_path(directory: &Path) -> PathBuf {
         .unwrap_or_else(|| panic!("no Markdown fixture in {}", directory.display()))
 }
 
+/// The findings of every rule except `ADR53`: these fixtures isolate one rule each and carry no front matter.
 fn findings(source: &str, path: &Path) -> Vec<(&'static str, usize)> {
     check_document(&parse(source), path, &root())
         .into_iter()
+        .filter(|diagnostic| diagnostic.code != "ADR53")
         .map(|diagnostic| (diagnostic.code, diagnostic.line))
         .collect()
 }
@@ -67,6 +69,9 @@ fn should_accept_the_valid_fixtures() {
 fn adr_with_links(links: &str) -> String {
     format!(
         "\
+---
+status: accepted
+---
 # Links
 
 ## Context and Problem Statement

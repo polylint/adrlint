@@ -168,6 +168,7 @@ pub fn default_help(code: &str) -> Option<&'static str> {
         "ADR50" => "revert the edit, or run `adrlint unlock <path> --reason <text>` first",
         "ADR51" => "restore the file, or run `adrlint unlock <path> --reason <text>`",
         "ADR52" => "make the file readable UTF-8 Markdown",
+        "ADR53" => "open the file with a `---` front matter block on line 1 that sets `status`",
         _ => return None,
     })
 }

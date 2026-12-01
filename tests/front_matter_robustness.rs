@@ -73,3 +73,26 @@ fn should_report_madr21_for_deeply_nested_front_matter() {
     );
     assert!(findings[0].message.contains("levels"), "{}", findings[0].message);
 }
+
+#[test]
+fn should_report_adr53_for_each_numbered_file_without_a_front_matter_status() {
+    let directory = Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/adr/invalid/ADR53");
+    for name in ["0001-thematic-break.md", "0002-none.md"] {
+        let path = directory.join(name);
+        let source = std::fs::read_to_string(&path).expect("reading the fixture");
+        let findings = check_metadata(&parse(&source), &path)
+            .into_iter()
+            .map(|finding| (finding.code, finding.line, finding.message))
+            .collect::<Vec<_>>();
+        assert_eq!(
+            findings,
+            [(
+                "ADR53",
+                1,
+                "missing YAML front matter: a numbered ADR must open with a `---` block on line 1 that sets `status`"
+                    .to_owned()
+            )],
+            "{name}"
+        );
+    }
+}
