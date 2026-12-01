@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## 0.5.3 - 2026-12-01
+
 ### Added
 
 - `ADR53`: a numbered ADR must open with a YAML front matter block on line 1 that sets `status`. A
@@ -16,6 +18,7 @@ All notable changes to this project are documented in this file.
   their status is not in `lock.statuses`, with control characters escaped. `lock --check` still
   passes when no manifest exists and nothing is lockable, unless `--all` is given.
 - Builds on upstream `rumdl` 0.3.10 with default features off, replacing the `polylint-rumdl` fork.
+- Upgraded dependencies.
 
 ## 0.5.2 - 2026-11-16
 

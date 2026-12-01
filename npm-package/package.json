@@ -1,6 +1,6 @@
 {
   "name": "@polylint/adrlint",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "A fast, opinionated linter and formatter for MADR architecture decision records",
   "bin": {
     "adrlint": "bin/adrlint"
@@ -33,14 +33,14 @@
     "tar": "^8.0.2"
   },
   "optionalDependencies": {
-    "@polylint/adrlint-darwin-arm64": "0.5.2",
-    "@polylint/adrlint-darwin-x64": "0.5.2",
-    "@polylint/adrlint-linux-arm64-gnu": "0.5.2",
-    "@polylint/adrlint-linux-arm64-musl": "0.5.2",
-    "@polylint/adrlint-linux-x64-gnu": "0.5.2",
-    "@polylint/adrlint-linux-x64-musl": "0.5.2",
-    "@polylint/adrlint-win32-arm64": "0.5.2",
-    "@polylint/adrlint-win32-x64": "0.5.2"
+    "@polylint/adrlint-darwin-arm64": "0.5.3",
+    "@polylint/adrlint-darwin-x64": "0.5.3",
+    "@polylint/adrlint-linux-arm64-gnu": "0.5.3",
+    "@polylint/adrlint-linux-arm64-musl": "0.5.3",
+    "@polylint/adrlint-linux-x64-gnu": "0.5.3",
+    "@polylint/adrlint-linux-x64-musl": "0.5.3",
+    "@polylint/adrlint-win32-arm64": "0.5.3",
+    "@polylint/adrlint-win32-x64": "0.5.3"
   },
   "main": "index.js",
   "files": [
