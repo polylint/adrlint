@@ -171,113 +171,20 @@ importers:
         version: 0.6.1
       tar:
         specifier: ^8.0.2
-        version: 8.0.2
-    optionalDependencies:
-      '@polylint/adrlint-darwin-arm64':
-        specifier: 0.5.2
-        version: 0.5.2
-      '@polylint/adrlint-darwin-x64':
-        specifier: 0.5.2
-        version: 0.5.2
-      '@polylint/adrlint-linux-arm64-gnu':
-        specifier: 0.5.2
-        version: 0.5.2
-      '@polylint/adrlint-linux-arm64-musl':
-        specifier: 0.5.2
-        version: 0.5.2
-      '@polylint/adrlint-linux-x64-gnu':
-        specifier: 0.5.2
-        version: 0.5.2
-      '@polylint/adrlint-linux-x64-musl':
-        specifier: 0.5.2
-        version: 0.5.2
-      '@polylint/adrlint-win32-arm64':
-        specifier: 0.5.2
-        version: 0.5.2
-      '@polylint/adrlint-win32-x64':
-        specifier: 0.5.2
-        version: 0.5.2
+        version: 8.1.10
 
 packages:
-
-  '@polylint/adrlint-darwin-arm64@0.5.2':
-    resolution: {integrity: sha512-1TVnIBq625FGday4lCigYIGcU8kYeUFaLGae5HAQsnAEjl3oTG6sM5NlNZsXcgyI0+1DmuQyct6udOw6ZPKK+g==}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@polylint/adrlint-darwin-x64@0.5.2':
-    resolution: {integrity: sha512-gl6VZChTHa5kAqDzBJnkwPvdugl1TkMfoJazJeDsjpM1dsK5zLxmiR3U8lftvuu1euxvTWuFmSWFVsI41mpZug==}
-    cpu: [x64]
-    os: [darwin]
-
-  '@polylint/adrlint-linux-arm64-gnu@0.5.2':
-    resolution: {integrity: sha512-G0DC7fMvlMaiHoOfBWaRE4ZK9J5djxhP1Hyy7fPNE6roxvBz4RvI9U3k+D+3eFSE64NXtvcVpU8TMQruES/4ng==}
-    cpu: [arm64]
-    os: [linux]
-    libc: [glibc]
-
-  '@polylint/adrlint-linux-arm64-musl@0.5.2':
-    resolution: {integrity: sha512-sm0nmCob8hhW5/y5UPWzcQJ1gVwekrG+d26gFC1wCK81k0046bMUR+2FaZRD4ZESrVI/alo8a+rEWk37U60UKQ==}
-    cpu: [arm64]
-    os: [linux]
-    libc: [musl]
-
-  '@polylint/adrlint-linux-x64-gnu@0.5.2':
-    resolution: {integrity: sha512-5glW4aQSklDQ3B8OcbGzFKy6fwwAMCbiaWYNPLBqF4jFrOq4/T0sgHrqOn3ruQFqAousxSNNZUklsETZBiyS7w==}
-    cpu: [x64]
-    os: [linux]
-    libc: [glibc]
-
-  '@polylint/adrlint-linux-x64-musl@0.5.2':
-    resolution: {integrity: sha512-+t5SB5gR8HegFc3nI5DTHcYO9v4MbbmUjEdS6m2IckjqDeUhkorfIt3LbESI4yiWsXq+tbiKlYJnt/4ztSHCZQ==}
-    cpu: [x64]
-    os: [linux]
-    libc: [musl]
-
-  '@polylint/adrlint-win32-arm64@0.5.2':
-    resolution: {integrity: sha512-ORvadVLIW0ZmWDYwqzU7Pb7T34bxZ9+gcMd9RT7G+jxuBRgCIeOK6wSloS0HlRHGNT8gABa70DDpJLeYFHRxzg==}
-    cpu: [arm64]
-    os: [win32]
-
-  '@polylint/adrlint-win32-x64@0.5.2':
-    resolution: {integrity: sha512-/BeijW7WdUCS5Vs8/Qw98cgjGy0UDeMI1PoVHiHVPSTqHW+zFRy2TCR+wN8SNhHJlnuEACOvSIevl0e8RGqqFg==}
-    cpu: [x64]
-    os: [win32]
 
   adm-zip@0.6.1:
     resolution: {integrity: sha512-Xwrja8nx9e5o2N1my4DsKCeKpdrnACyr1wtbPxBDgGzKzKyE9kRtBFA8mWldI+RVlD7CBZNWY/wQ2+ydwOR6kQ==}
     engines: {node: '>=14.0'}
 
-  tar@8.0.2:
-    resolution: {integrity: sha512-1keL/dBVXwzliTinVjILeV/qZ2K3NNVFpg4JM1h3REOUJFamSLZmzVbCJXS6mF91//NwSaCbQ0gqmNwzE+ExCA==}
+  tar@8.1.10:
+    resolution: {integrity: sha512-2IlAw0dLp0+kNuJYBrd8mqvIWu7TBJUY3+C0iJW2FvjIKGlzxwVVGN37xrdjvMzCmwxBgDSSYUjJa5LvAvw5Cg==}
     engines: {node: '>=22'}
 
 snapshots:
 
-  '@polylint/adrlint-darwin-arm64@0.5.2':
-    optional: true
-
-  '@polylint/adrlint-darwin-x64@0.5.2':
-    optional: true
-
-  '@polylint/adrlint-linux-arm64-gnu@0.5.2':
-    optional: true
-
-  '@polylint/adrlint-linux-arm64-musl@0.5.2':
-    optional: true
-
-  '@polylint/adrlint-linux-x64-gnu@0.5.2':
-    optional: true
-
-  '@polylint/adrlint-linux-x64-musl@0.5.2':
-    optional: true
-
-  '@polylint/adrlint-win32-arm64@0.5.2':
-    optional: true
-
-  '@polylint/adrlint-win32-x64@0.5.2':
-    optional: true
-
   adm-zip@0.6.1: {}
 
-  tar@8.0.2: {}
+  tar@8.1.10: {}
