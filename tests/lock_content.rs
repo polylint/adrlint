@@ -72,6 +72,26 @@ fn should_change_the_hash_when_the_front_matter_status_changes() {
     );
 }
 
+/// A YAML parser upgrade must not move the hash of ordinary front matter: every existing lock depends on it.
+#[test]
+fn should_keep_the_hash_of_ordinary_front_matter_stable() {
+    let source = "---\nstatus: accepted\ndate: 2026-01-01\ndecision-makers: [Ada, Grace]\npriority: 0x1F\nweight: 1.5\nfinal: true\nsuperseded-by: ~\n---\n\n# Title\n\nBody.\n";
+    assert_eq!(
+        hash(source),
+        "45d1a3c1eef3e114552150a8a049522f16ecd6f137813278396eea15545b7326"
+    );
+}
+
+#[test]
+fn should_hash_a_core_tagged_scalar_as_its_resolved_value() {
+    let with = |value: &str| hash(&format!("---\nstatus: accepted\nx: {value}\n---\n\n# Title\n"));
+    assert_eq!(with("!!int 0xFF"), with("255"));
+    assert_eq!(with("!!int 0o17"), with("15"));
+    assert_eq!(with("!!bool True"), with("true"));
+    assert_eq!(with("!!null Null"), with("null"));
+    assert_ne!(with("!!int 0xFF"), with("!!int 0xFE"));
+}
+
 #[test]
 fn should_round_trip_a_sorted_lock_file() {
     let directory = tempfile::TempDir::new().unwrap();
