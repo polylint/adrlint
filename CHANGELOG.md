@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Upgraded dependencies, including `saphyr` 0.5 and, in the npm package's download fallback, `adm-zip` 0.7.
+
 ## 0.5.5 - 2026-12-21
 
 ### Changed
