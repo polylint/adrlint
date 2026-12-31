@@ -29,8 +29,8 @@
     "url": "https://github.com/polylint/adrlint/issues"
   },
   "dependencies": {
-    "adm-zip": "^0.6.1",
-    "tar": "^8.0.2"
+    "adm-zip": "^0.7.2",
+    "tar": "^8.2.3"
   },
   "optionalDependencies": {
     "@polylint/adrlint-darwin-arm64": "0.5.5",

@@ -45,18 +45,18 @@ owo-colors = { version = "4.4.2", optional = true }
 pulldown-cmark = { version = "0.13.6", default-features = false }
 # polylint-rumdl, polylint's fork of rumdl on Oxc 0.163, is linked in-process under the `rumdl_lib` name; its `native` feature pulls the LSP/tokio stack and the CLI allocators.
 rumdl_lib = { package = "polylint-rumdl", version = "0.4.3", default-features = false }
-saphyr = { version = "0.4.1", default-features = false }
+saphyr = { version = "0.5.0", default-features = false }
 serde = { version = "1.0.230", features = ["derive"] }
-serde_json = { version = "1.0.157", optional = true }
+serde_json = { version = "1.0.158", optional = true }
 toml = "1.2.3"
 # MADR11 only: blocking, rustls with no OpenSSL and no async runtime.
-ureq = { version = "3.6.0", default-features = false, features = ["rustls"] }
+ureq = { version = "3.6.1", default-features = false, features = ["rustls"] }
 
 [dev-dependencies]
 pretty_assertions = "1.4.1"
 # Applies the GitHub problem matcher's pattern to real `lint` output.
 regex = "1.13.2"
-serde_json = "1.0.157"
+serde_json = "1.0.158"
 tempfile = "3.27.0"
 
 # Release builds favour runtime speed (default opt-level 3, fat LTO, one codegen unit) and drop symbol

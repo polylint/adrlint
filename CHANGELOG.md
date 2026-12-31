@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Upgraded dependencies, including `saphyr` 0.5 and, in the npm package's download fallback, `adm-zip` 0.7.
+- Front matter values with an explicit core YAML tag, such as `!!int 0xFF`, `!!bool True` or `!!null Null`,
+  now hash as the value they resolve to. Before, they all hashed as one invalid value, so `ADR50` missed
+  edits to them. A locked ADR that uses such a tag, or an invalid tagged key, reports `ADR50` once:
+  unlock it and lock it again. All other locks stay valid.
+
 ## 0.5.5 - 2026-12-21
 
 ### Changed
