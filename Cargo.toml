@@ -43,8 +43,8 @@ jiff = { version = "1.1.1", optional = true }
 owo-colors = { version = "4.4.2", optional = true }
 # The Markdown parse is owned by `adr::parse`; no other module may parse the source.
 pulldown-cmark = { version = "0.13.6", default-features = false }
-# polylint-rumdl, polylint's fork of rumdl on Oxc 0.163, is linked in-process under the `rumdl_lib` name; its `native` feature pulls the LSP/tokio stack and the CLI allocators.
-rumdl_lib = { package = "polylint-rumdl", version = "0.4.3", default-features = false }
+# rumdl is linked in-process under its `rumdl_lib` name; its `native` feature pulls the LSP/tokio stack and the CLI allocators.
+rumdl_lib = { package = "rumdl", version = "0.5.0", default-features = false }
 saphyr = { version = "0.5.0", default-features = false }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = { version = "1.0.158", optional = true }

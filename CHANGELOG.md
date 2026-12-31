@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Builds on upstream `rumdl` 0.5.0 (Oxc 0.164) instead of the `polylint-rumdl` fork.
 - Upgraded dependencies, including `saphyr` 0.5 and, in the npm package's download fallback, `adm-zip` 0.7.
 - Front matter values with an explicit core YAML tag, such as `!!int 0xFF`, `!!bool True` or `!!null Null`,
   now hash as the value they resolve to. Before, they all hashed as one invalid value, so `ADR50` missed
