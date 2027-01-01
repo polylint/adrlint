@@ -290,7 +290,7 @@ repos:
 The default `files` pattern covers `adr/`, `adrs/`, `decisions/`, `doc/adr/` and `docs/adr/`, at the
 repository root or nested. Override `files` in your hook entry when the directory is elsewhere. The
 hooks are `language: rust`, so pre-commit builds adrlint from source on first use and needs a Rust
-toolchain (1.94+); for a toolchain-free setup, use a `repo: local` hook that calls an installed
+toolchain (1.100+); for a toolchain-free setup, use a `repo: local` hook that calls an installed
 binary, or the Lefthook configuration below.
 
 A staged ADR is linted with the rest of its log, so a gap or a duplicate number next to it is still
