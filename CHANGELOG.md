@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## 0.6.0 - 2027-01-01
+
 ### Changed
 
 - Minimum supported Rust version raised to 1.100, which Oxc 0.165 needs.
