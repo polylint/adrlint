@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "adm-zip": "^0.7.2",
-    "tar": "^8.2.3"
+    "tar": "^8.2.4"
   },
   "optionalDependencies": {
     "@polylint/adrlint-darwin-arm64": "0.5.5",
