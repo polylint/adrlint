@@ -170,8 +170,8 @@ importers:
         specifier: ^0.7.2
         version: 0.7.2
       tar:
-        specifier: ^8.2.4
-        version: 8.2.4
+        specifier: ^8.2.3
+        version: 8.2.3
     optionalDependencies:
       '@polylint/adrlint-darwin-arm64':
         specifier: 0.5.5
@@ -264,8 +264,8 @@ packages:
     resolution: {integrity: sha512-CJF4QmAfkrlQOAiIspSQ7q7YKDJBRrWfl3Su+X2+icwjRR9s6n/3ImYIhKnFF8yUJM19SDEaTn0XXciQdN6bwQ==}
     engines: {node: '>=14.0'}
 
-  tar@8.2.4:
-    resolution: {integrity: sha512-AuMVS/ogNu+hQOm99w0Xp5ploZmO7EbPxXEV7hwy3E5IWj5eRdoO8CaXRdHHhascsTVN7DcGrVTb/YWpOajjiw==}
+  tar@8.2.3:
+    resolution: {integrity: sha512-we+Kl9CewW7UKfWyucbG0RaTM19pAroyV7nb1+/nW39rv04rj3Re08IAdsSACxGDbQLWbwTDuToWT0nWVJHBeQ==}
     engines: {node: '>=22'}
 
 snapshots:
@@ -296,4 +296,4 @@ snapshots:
 
   adm-zip@0.7.2: {}
 
-  tar@8.2.4: {}
+  tar@8.2.3: {}
