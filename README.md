@@ -37,7 +37,7 @@ adrlint checks all four in one run, from one parse, with one exit code.
 
 ## Status
 
-adrlint is at **0.5.5**. The rule IDs and configuration keys are stable; nothing in this README is a
+adrlint is at **0.6.0**. The rule IDs and configuration keys are stable; nothing in this README is a
 placeholder name. The implemented surface is:
 
 - `adrlint lint` — `MADR01`–`MADR08` structural rules, `MADR11`/`MADR12`/`MADR21`/`MADR31` link,
@@ -82,7 +82,7 @@ adrlint is one self-contained binary. Every channel installs the same release bu
 ### Cargo
 
 ```bash
-cargo install adrlint          # compiles from crates.io; needs Rust 1.99+
+cargo install adrlint          # compiles from crates.io; needs Rust 1.100+
 cargo binstall adrlint         # downloads the release archive instead of compiling
 ```
 
@@ -148,7 +148,7 @@ Each release publishes eight archives and a checksum manifest:
 Checksums are in `adrlint_<version>_checksums.txt` (`sha256sum` format). Download, verify, install:
 
 ```bash
-VERSION=0.5.5
+VERSION=0.6.0
 TRIPLE=x86_64-unknown-linux-gnu
 BASE=https://github.com/polylint/adrlint/releases/download/v${VERSION}
 
@@ -173,7 +173,7 @@ cd adrlint
 cargo install --path .
 ```
 
-Requires Rust 1.99+.
+Requires Rust 1.100+.
 
 </details>
 
@@ -230,7 +230,7 @@ jobs:
           args: "lint --format github"
 ```
 
-`@v0` is a floating tag that tracks the newest 0.x release; pin an exact tag (`@v0.5.5`) where
+`@v0` is a floating tag that tracks the newest 0.x release; pin an exact tag (`@v0.6.0`) where
 reproducibility matters. `--format github` emits workflow-command annotations with end positions, so
 findings appear inline on the diff; with plain `lint`, the action registers a problem matcher that
 turns the text output into annotations.
@@ -274,7 +274,7 @@ expanded by the shell first; adrlint expands them itself.
 ```yaml
 repos:
   - repo: https://github.com/polylint/adrlint
-    rev: v0.5.5
+    rev: v0.6.0
     hooks:
       - id: adrlint-lint
       - id: adrlint
@@ -290,7 +290,7 @@ repos:
 The default `files` pattern covers `adr/`, `adrs/`, `decisions/`, `doc/adr/` and `docs/adr/`, at the
 repository root or nested. Override `files` in your hook entry when the directory is elsewhere. The
 hooks are `language: rust`, so pre-commit builds adrlint from source on first use and needs a Rust
-toolchain (1.94+); for a toolchain-free setup, use a `repo: local` hook that calls an installed
+toolchain (1.100+); for a toolchain-free setup, use a `repo: local` hook that calls an installed
 binary, or the Lefthook configuration below.
 
 A staged ADR is linted with the rest of its log, so a gap or a duplicate number next to it is still
@@ -306,7 +306,7 @@ as a source in your `poly.toml`:
 [[hooks.sources]]
 id = "adrlint"
 git = "https://github.com/polylint/adrlint.git"
-revision = "v0.5.5"
+revision = "v0.6.0"
 hooks = ["adrlint-lint", "adrlint-format-check", "adrlint-lock-check"]
 ```
 

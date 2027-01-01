@@ -19,7 +19,7 @@ Add a Git source to `poly.toml`:
 [[hooks.sources]]
 id = "adrlint"
 git = "https://github.com/polylint/adrlint.git"
-revision = "v0.5.5"
+revision = "v0.6.0"
 hooks = ["adrlint-lint", "adrlint-format-check", "adrlint-lock-check"]
 ```
 

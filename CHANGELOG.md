@@ -4,9 +4,12 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## 0.6.0 - 2027-01-01
+
 ### Changed
 
-- Builds on upstream `rumdl` 0.5.0 (Oxc 0.164) instead of the `polylint-rumdl` fork.
+- Minimum supported Rust version raised to 1.100, which Oxc 0.165 needs.
+- Builds on `polylint-rumdl` 0.5.0, in sync with upstream `rumdl` 0.5.0 on Oxc 0.165.
 - Upgraded dependencies, including `saphyr` 0.5 and, in the npm package's download fallback, `adm-zip` 0.7.
 - Front matter values with an explicit core YAML tag, such as `!!int 0xFF`, `!!bool True` or `!!null Null`,
   now hash as the value they resolve to. Before, they all hashed as one invalid value, so `ADR50` missed
