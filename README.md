@@ -82,7 +82,7 @@ adrlint is one self-contained binary. Every channel installs the same release bu
 ### Cargo
 
 ```bash
-cargo install adrlint          # compiles from crates.io; needs Rust 1.99+
+cargo install adrlint          # compiles from crates.io; needs Rust 1.100+
 cargo binstall adrlint         # downloads the release archive instead of compiling
 ```
 
@@ -173,7 +173,7 @@ cd adrlint
 cargo install --path .
 ```
 
-Requires Rust 1.99+.
+Requires Rust 1.100+.
 
 </details>
 
